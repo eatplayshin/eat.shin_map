@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>eat.shin_map · 맛집·여행 기록 지도</title>
+  <meta name="description" content="인스타그램에 기록한 맛집과 여행 장소를 지도에서 한눈에 보는 개인 지도">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" crossorigin="">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-top">
+        <h1 class="brand"><span class="brand-pin" aria-hidden="true">📍</span> eat.shin_map</h1>
+        <span class="brand-sub">맛집·여행 기록 지도</span>
+      </div>
+      <div class="controls" role="search">
+        <label class="sr-only" for="yearFilter">연도 필터</label>
+        <select id="yearFilter" class="control-select" aria-label="연도 필터">
+          <option value="">전체 연도</option>
+        </select>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="searchInput" class="control-input" type="search" placeholder="지역·장소·키워드 검색" autocomplete="off" enterkeyhint="search" aria-label="지역 또는 키워드 검색">
+        </div>
+        <span id="countBadge" class="count-badge" aria-live="polite" title="지도에 표시되는 장소 수">0곳</span>
+      </div>
+    </header>
+
+    <main class="map-wrap">
+      <div id="map" class="map" role="application" aria-label="장소 지도"></div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-card">
+          <div class="empty-emoji" aria-hidden="true">🗺️</div>
+          <p id="emptyTitle" class="empty-title">아직 연동된 게시글이 없습니다.</p>
+          <p id="emptyDesc" class="empty-desc">README 안내에 따라 Instagram 토큰을 연결하면<br>인스타그램 게시글이 이 지도에 자동으로 표시됩니다.</p>
+          <a class="empty-link" href="https://github.com/eatplayshin/eat.shin_map#readme" target="_blank" rel="noopener">설정 안내 보기</a>
+        </div>
+      </div>
+
+      <div id="filterEmpty" class="filter-empty" role="status" hidden>
+        <p>조건에 맞는 게시글이 없어요.<br><button type="button" id="clearFilterBtn" class="link-btn">필터 초기화</button></p>
+      </div>
+
+      <section id="unmatchedPanel" class="unmatched-panel" aria-label="미분류 목록" hidden>
+        <button type="button" id="unmatchedToggle" class="unmatched-toggle" aria-expanded="false" aria-controls="unmatchedBody">
+          <span class="unmatched-title">📋 미분류 목록 <span id="unmatchedCount" class="badge">0</span></span>
+          <span id="unmatchedCaret" class="caret" aria-hidden="true">▲</span>
+        </button>
+        <div id="unmatchedBody" class="unmatched-body" hidden>
+          <p class="unmatched-help">좌표를 찾지 못했거나 캡션에 <code>📍 장소명</code>이 없는 게시글이에요. <code>data/overrides.json</code>에 좌표를 적어 두면 다음 동기화 때 지도에 표시됩니다.</p>
+          <ul id="unmatchedList" class="unmatched-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="metaInfo" class="meta-info">불러오는 중…</span>
+      <span class="footer-credit">지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin=""></script>
+  <script src="./app.js"></script>
+</body>
+</html>

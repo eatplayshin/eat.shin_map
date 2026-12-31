@@ -1,0 +1,48 @@
+name: Instagram 자동 동기화
+
+on:
+  schedule:
+    # 6시간마다 (UTC 기준 00:00 · 06:00 · 12:00 · 18:00 → 한국 시간 09:00 · 15:00 · 21:00 · 03:00)
+cron: "0 /6  * "
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+name: 저장소 가져오기
+uses: actions/checkout@v4
+
+name: Python 설정
+uses: actions/setup-python@v5
+with:
+python-version: "3.12"
+
+name: 문법·단위 테스트
+run: |
+python3 -m py_compile scripts/sync_instagram.py scripts/import_export_json.py scripts/test_caption_parse.py
+python3 -m unittest discover -s scripts -p "test_.py"
+
+name: 인스타그램 동기화 실행
+env:
+IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+run: python3 scripts/sync_instagram.py
+
+name: data/ 에 변경이 있을 때만 커밋 & push
+run: |
+if [ -z "$(git status --porcelain -- data/)" ]; then
+  echo "변경된 데이터가 없어 커밋하지 않습니다."
+  exit 0
+fi
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+git add data/
+git commit -m "chore(data): 인스타그램 자동 동기화"
+git push
